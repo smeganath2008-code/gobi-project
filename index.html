@@ -1,0 +1,224 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusResolve | College Complaint Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Campus<span>Resolve.</span></div>
+    <nav>
+        <button class="nav-btn active" onclick="goHome()">Home</button>
+        <button class="nav-btn" onclick="showTab('raise')">Raise Complaint</button>
+        <button class="nav-btn" onclick="showTab('track')">Track Ticket</button>
+        <button class="nav-btn" onclick="showTab('dashboard')">Dashboard</button>
+    </nav>
+</header>
+
+<main>
+<div class="container">
+
+<section class="hero" id="home">
+    <div>
+        <span class="tag">✦ SMART CAMPUS MANAGEMENT</span>
+        <h1>Your Voice.<br><span class="gradient">Our Responsibility.</span></h1>
+        <p>A simple and smart college complaint management platform. Raise your concerns, track complaint progress, and help create a better campus environment.</p>
+
+        <div class="form-actions">
+            <button class="primary-btn" onclick="showTab('raise')">Raise a Complaint →</button>
+            <button class="secondary-btn" onclick="showTab('track')">Track Your Ticket</button>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <h3>Campus Overview</h3>
+        <div class="hero-stat"><span>Total Complaints</span><strong id="heroTotal">0</strong></div>
+        <div class="hero-stat"><span>In Progress</span><strong id="heroProgress">0</strong></div>
+        <div class="hero-stat"><span>Resolved</span><strong id="heroResolved">0</strong></div>
+        <div class="hero-stat"><span>Pending</span><strong id="heroPending">0</strong></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">One Platform. Better Campus.</h2>
+    <p class="section-sub">Everything you need to manage college complaints.</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">📝</div>
+            <h3>Easy Complaint Submission</h3>
+            <p>Students can submit their college complaints through a simple online form.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔎</div>
+            <h3>Live Ticket Tracking</h3>
+            <p>Track complaint details and check the current status using a ticket ID.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Complaint Dashboard</h3>
+            <p>View complaints, update their status, and monitor campus issues.</p>
+        </div>
+    </div>
+</section>
+
+<section class="workspace" id="workspace">
+    <h2 class="section-title">Complaint Portal</h2>
+    <p class="section-sub">Choose an option to continue.</p>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="raise" onclick="showTab('raise')">Raise Complaint</button>
+        <button class="tab" data-tab="track" onclick="showTab('track')">Track Ticket</button>
+        <button class="tab" data-tab="dashboard" onclick="showTab('dashboard')">Office Dashboard</button>
+    </div>
+
+    <div class="panel" id="raise">
+        <h3>Submit a Complaint</h3>
+        <p class="section-sub">Fill in the details below to register your complaint.</p>
+
+        <form id="complaintForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Student Name *</label>
+                    <input id="studentName" required placeholder="Enter your name">
+                </div>
+
+                <div class="field">
+                    <label>Email Address *</label>
+                    <input id="studentEmail" type="email" required placeholder="student@example.com">
+                </div>
+
+                <div class="field">
+                    <label>Complaint Title *</label>
+                    <input id="complaintTitle" required placeholder="Enter complaint title">
+                </div>
+
+                <div class="field">
+                    <label>Category *</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Infrastructure</option>
+                        <option>Academics</option>
+                        <option>Hostel</option>
+                        <option>Transport</option>
+                        <option>IT Support</option>
+                        <option>Library</option>
+                        <option>Administration</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Priority *</label>
+                    <select id="priority">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Department</label>
+                    <select id="department">
+                        <option>General Office</option>
+                        <option>Administration</option>
+                        <option>IT Department</option>
+                        <option>Academic Department</option>
+                        <option>Hostel Office</option>
+                        <option>Transport Department</option>
+                        <option>Library</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label>Complaint Description *</label>
+                    <textarea id="description" required placeholder="Explain your complaint clearly..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="primary-btn" type="submit">Submit Complaint →</button>
+                <button class="secondary-btn" type="reset">Clear Form</button>
+            </div>
+
+            <div id="submitMessage" class="message"></div>
+        </form>
+    </div>
+
+    <div class="panel hidden" id="track">
+        <h3>Track Your Complaint</h3>
+        <p class="section-sub">Enter your ticket ID and registered email address.</p>
+
+        <form id="trackForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label>Ticket ID</label>
+                    <input id="ticketId" required placeholder="Example: CR-1001">
+                </div>
+
+                <div class="field">
+                    <label>Registered Email</label>
+                    <input id="trackEmail" type="email" required placeholder="Enter your email">
+                </div>
+            </div>
+
+            <button class="primary-btn" type="submit">Track Complaint</button>
+        </form>
+
+        <div id="trackResult" style="margin-top:20px"></div>
+    </div>
+
+    <div class="panel hidden" id="dashboard">
+        <h3>Office Dashboard</h3>
+        <p class="section-sub">Complaint overview and status management.</p>
+
+        <div class="stats">
+            <div class="stat"><small>Total Complaints</small><h2 id="totalCount">0</h2></div>
+            <div class="stat"><small>Pending</small><h2 id="pendingCount">0</h2></div>
+            <div class="stat"><small>In Progress</small><h2 id="progressCount">0</h2></div>
+            <div class="stat"><small>Resolved</small><h2 id="resolvedCount">0</h2></div>
+        </div>
+
+        <div class="search-row">
+            <input id="searchInput" placeholder="Search by ticket, student or title..." oninput="renderDashboard()">
+            <button class="secondary-btn" onclick="exportCSV()">↓ Export CSV</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Student</th>
+                        <th>Complaint</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody id="complaintTable"></tbody>
+            </table>
+        </div>
+
+        <div id="emptyMessage" class="empty hidden">No complaints found.</div>
+    </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+    © 2026 CampusResolve · College Complaint Management System
+    <br><br>
+    Built for a better campus experience.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+```
